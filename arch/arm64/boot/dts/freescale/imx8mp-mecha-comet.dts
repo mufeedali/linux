@@ -209,6 +209,15 @@
 		#size-cells = <2>;
 		ranges;
 
+		/* Screen recording: capture buffers and the video encoder. */
+		recording_pool: recording {
+			compatible = "shared-dma-pool";
+			reusable;
+			size = <0x0 0x4000000>;
+			/* The encoder only addresses the low 4 GiB. */
+			alloc-ranges = <0x0 0x40000000 0x0 0xc0000000>;
+		};
+
 		fb_reserved: framebuffer@bf700000 {
 			reg = <0x0 0xbf700000 0x0 (1080 * 1240 * 4)>;
 			no-map;
@@ -923,6 +932,10 @@
 
 &snvs_pwrkey {
         status = "okay";
+};
+
+&vpu_vc8000e {
+	memory-region = <&recording_pool>;
 };
 
 &iomuxc {
