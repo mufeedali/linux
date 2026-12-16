@@ -13,6 +13,7 @@
 #include <linux/clk.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_reserved_mem.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm.h>
@@ -1319,6 +1320,12 @@ static int hantro_probe(struct platform_device *pdev)
 		return ret;
 	}
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+
+	/* Allocate from the device's own memory region, if it has one. */
+	ret = devm_of_reserved_mem_device_init(vpu->dev);
+	if (ret && ret != -ENODEV)
+		return dev_err_probe(vpu->dev, ret,
+				     "Could not use the reserved memory\n");
 
 	for (i = 0; i < vpu->variant->num_irqs; i++) {
 		const char *irq_name;
