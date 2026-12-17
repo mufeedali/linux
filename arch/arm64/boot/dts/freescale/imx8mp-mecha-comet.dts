@@ -1132,7 +1132,7 @@
 
 	pinctrl_usdhc2_cd_sleep: usdhc2cdslpgrp {
 	        fsl,pins =
-	                <MX8MP_IOMUXC_SD2_CD_B__GPIO2_IO12              0x0>;   /* SODIMM 84 */
+	                <MX8MP_IOMUXC_SD2_CD_B__GPIO2_IO12              0x1c4>; /* SODIMM 84 */
 	};
 
 	pinctrl_usdhc2_cd: usdhc2cdgrp {
